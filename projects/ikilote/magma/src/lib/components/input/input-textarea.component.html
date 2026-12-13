@@ -18,8 +18,12 @@
   <div>
     <ng-content select="mg-input-textarea-desc" />
     @let limit = displayLimit();
-    @if (maxlength() && limit !== undefined && input.value.length >= limit) {
-      <div class="limit" [style.--size]="input.value.length" [style.--total]="maxlength()"></div>
+    @let length = input.value.length;
+    @if (maxlength() && limit !== undefined && length >= limit) {
+      <div class="limit" [style.--size]="length" [style.--total]="maxlength()"></div>
+    }
+    @if (displaySize()) {
+      <mg-rolling-number [value]="length" />
     }
   </div>
 } @else {

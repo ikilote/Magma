@@ -1,0 +1,128 @@
+<h1>Loader</h1>
+
+<mg-tabs>
+  <mg-tab-title id="generator">Generator</mg-tab-title>
+  <mg-tab-content id="generator">
+    @if (ctrlForm) {
+      <section>
+        <div class="s-3 s-6-l s-12-s">
+          <form [formGroup]="ctrlForm" class="s-12">
+            <mg-input class="s-12">
+              <mg-input-label>value</mg-input-label>
+              <mg-input-number formControlName="value" />
+            </mg-input>
+            <mg-input class="s-12">
+              <mg-input-label>separator</mg-input-label>
+              <mg-input-text formControlName="separator" />
+            </mg-input>
+          </form>
+        </div>
+        <div class="s-4 s-6-l s-12-s">
+          <h2>Preview</h2>
+          <div class="loader">
+            <mg-rolling-number [value]="ctrlForm.value.value" [separator]="ctrlForm.value.separator || ''" />
+          </div>
+        </div>
+        <div class="s-5 s-12-l">
+          <code-tabs
+            [code]="[
+              { type: 'html', code: codeHtml },
+              { type: 'ts', code: codeTs },
+            ]"
+          />
+        </div>
+      </section>
+    }
+  </mg-tab-content>
+
+  <mg-tab-title id="api">API Reference</mg-tab-title>
+  <mg-tab-content id="api">
+    <section>
+      <h4>Model — <code>mg-loader</code></h4>
+      <table mg>
+        <thead mg>
+          <tr mg>
+            <th mg>Model</th>
+            <th mg>Type</th>
+            <th mg>Default</th>
+            <th mg>Description</th>
+          </tr>
+        </thead>
+        <tbody mg>
+          <tr mg>
+            <td mg><code>loading</code></td>
+            <td mg><code>boolean</code></td>
+            <td mg><code>false</code></td>
+            <td mg>Two-way binding. Controls the loading state and the overlay visibility.</td>
+          </tr>
+          <tr mg>
+            <td mg><code>mode</code></td>
+            <td mg><code>'fixed' | 'inline' | undefined</code></td>
+            <td mg><code>undefined</code></td>
+            <td mg>
+              Display mode. <code>fixed</code> covers the full viewport, <code>inline</code> integrates into the normal
+              flow, <code>undefined</code> uses absolute positioning over the parent.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h4>Outputs — <code>mg-loader</code></h4>
+      <table mg>
+        <thead mg>
+          <tr mg>
+            <th mg>Output</th>
+            <th mg>Type</th>
+            <th mg>Description</th>
+          </tr>
+        </thead>
+        <tbody mg>
+          <tr mg>
+            <td mg><code>loadingChange</code></td>
+            <td mg><code>boolean</code></td>
+            <td mg>Emitted when the loading state changes (model binding)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h4>Methods — <code>mg-loader</code> (<code>exportAs: 'loader'</code>)</h4>
+      <table mg>
+        <thead mg>
+          <tr mg>
+            <th mg>Method</th>
+            <th mg>Return</th>
+            <th mg>Description</th>
+          </tr>
+        </thead>
+        <tbody mg>
+          <tr mg>
+            <td mg><code>start()</code></td>
+            <td mg><code>void</code></td>
+            <td mg>Sets <code>loading</code> to <code>true</code></td>
+          </tr>
+          <tr mg>
+            <td mg><code>stop()</code></td>
+            <td mg><code>void</code></td>
+            <td mg>Sets <code>loading</code> to <code>false</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h4>Child elements</h4>
+      <table mg>
+        <thead mg>
+          <tr mg>
+            <th mg>Selector</th>
+            <th mg>Description</th>
+          </tr>
+        </thead>
+        <tbody mg>
+          <tr mg>
+            <td mg><code>mg-loader-message</code></td>
+            <td mg>Optional text shown inside the loader overlay</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </mg-tab-content>
+</mg-tabs>

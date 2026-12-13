@@ -49,3 +49,9 @@ textarea {
     min-width: var(--width);
     height: var(--width);
 }
+
+mg-rolling-number {
+    position: absolute;
+    right: -6px;
+    bottom: -19px;
+}

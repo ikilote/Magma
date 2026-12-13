@@ -167,6 +167,14 @@ export const routes: Routes = [
                     import('./components/progress/demo-progress.component').then(m => m.DemoProgressComponent),
             },
             {
+                path: 'rolling-number',
+                pathMatch: 'full',
+                loadComponent: () =>
+                    import('./components/rolling-number/demo-rolling-number.component').then(
+                        m => m.DemoRollingNumberComponent,
+                    ),
+            },
+            {
                 path: 'spinner',
                 pathMatch: 'full',
                 loadComponent: () =>

@@ -1,0 +1,59 @@
+/* --------------------------------------------------
+  | source : https://codepen.io/diegohaz/pen/ogWOQWw |
+  -------------------------------------------------- */
+
+/* Registers --value as a number, so the transition moves it through every
+   value in between, and each digit follows it. */
+@property --value {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 0;
+}
+
+.number {
+    display: inline-flex;
+    /* The value as a counter, so ::after can print it for screen readers.
+     calc() rounds the value while it moves, as a counter takes an integer. */
+    counter-reset: value calc(var(--value));
+
+    @media (prefers-reduced-motion: no-preference) {
+        transition: --value 0.6s ease-out;
+    }
+}
+
+/* The real value as text, which only screen readers read. */
+.number::after {
+    position: absolute;
+    clip-path: inset(50%);
+    content: counter(value);
+}
+
+.digit {
+    display: inline-flex;
+    height: 1lh;
+    overflow: clip;
+    font-variant-numeric: tabular-nums;
+}
+
+.digit::before {
+    /* The empty alternative text after the slash hides the column from
+     screen readers, which would read each digit of it. */
+    content: '0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0' / '';
+    white-space: pre;
+    --count: round(down, var(--value) / var(--place));
+    --rest: mod(var(--value), var(--place));
+    --carry: max(0, var(--rest) - var(--place) + 1);
+    --lines: calc(mod(var(--count), 10) + var(--carry));
+    translate: 0 calc(var(--lines) * -1lh);
+}
+
+/* A place shows once the value reaches it, so 184 reads 184, not 0,184. It
+   grows and fades in with the value as the value moves, so it needs no
+   transition of its own. max() keeps the ones place at a value of 0. */
+.digit,
+.separator {
+    --reach: max(var(--value), 1) - var(--place) + 1;
+    --show: clamp(0, var(--reach), 1);
+    opacity: var(--show);
+    max-width: calc(var(--show) * 1em);
+}

@@ -106,6 +106,7 @@ export class DemoInputGeneratorComponent {
 
         // textarea
         displayLimit: FormControl<number>;
+        displaySize: FormControl<boolean>;
         autosize: FormControl<boolean>;
         monospace: FormControl<boolean>;
         height: FormControl<string>;
@@ -277,6 +278,7 @@ export class DemoInputGeneratorComponent {
             textCase: { default: '' as 'upper' | 'lower' | '' },
             // textarea
             displayLimit: { default: 0, emptyOnInit: true },
+            displaySize: { default: false },
             autosize: { default: false },
             monospace: { default: false },
             height: { default: '' },
@@ -670,6 +672,9 @@ export class DemoInputGeneratorComponent {
                 (fgValue.displayLimit || fgValue.displayLimit === 0)
             ) {
                 attrInput['displayLimit'] = fgValue.displayLimit;
+            }
+            if (fgValue.displaySize) {
+                attrInput['displaySize'] = null;
             }
             if (fgValue.autosize) {
                 attrInput['autosize'] = null;

@@ -5,6 +5,7 @@ import { MagmaInputCommon } from './input-common';
 
 import { MagmaTextareaAutosizeDirective } from '../../directives/textarea-autosize.directive';
 import { numberAttributeOrUndefined } from '../../utils/coercion';
+import { MagmaRollingNumber } from '../rolling-number/rolling-number.component';
 
 let counter = 0;
 
@@ -12,7 +13,7 @@ let counter = 0;
     selector: 'mg-input-textarea',
     templateUrl: './input-textarea.component.html',
     styleUrl: './input-textarea.component.scss',
-    imports: [ReactiveFormsModule, MagmaTextareaAutosizeDirective],
+    imports: [ReactiveFormsModule, MagmaTextareaAutosizeDirective, MagmaRollingNumber],
     providers: [
         { provide: MagmaInputCommon, useExisting: MagmaInputTextarea },
         { provide: NG_VALUE_ACCESSOR, useExisting: MagmaInputTextarea, multi: true },
@@ -36,6 +37,7 @@ export class MagmaInputTextarea extends MagmaInputCommon {
     readonly monospace = input(false, { transform: booleanAttribute });
     readonly maxlength = input(undefined, { transform: numberAttributeOrUndefined });
     readonly displayLimit = input(undefined, { transform: numberAttributeOrUndefined });
+    readonly displaySize = input(undefined, { transform: booleanAttribute });
     readonly height = input<string>();
     readonly maxHeight = input<string>();
     readonly minHeight = input<string>();

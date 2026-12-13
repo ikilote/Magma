@@ -146,9 +146,14 @@ export const menu: Menu = [
                 keys: ['progress bar', 'loading bar', 'indicator'],
             },
             {
+                routerLink: '/component/rolling-number',
+                label: 'Rolling Number ',
+                status: 'new',
+                keys: ['rolling number', 'animation'],
+            },
+            {
                 routerLink: '/component/spinner',
                 label: 'Spinner',
-                status: 'update',
                 keys: ['loading spinner', 'loader', 'busy indicator'],
             },
             {
@@ -169,7 +174,6 @@ export const menu: Menu = [
             {
                 routerLink: '/component/timeline',
                 label: 'Timeline',
-                status: 'new',
                 keys: ['timeline', 'gantt', 'chronology', 'time axis', 'schedule'],
             },
             {
@@ -205,7 +209,6 @@ export const menu: Menu = [
             {
                 routerLink: '/directive/card-3d',
                 label: 'Card 3D',
-                status: 'new',
                 keys: ['card', '3d', 'tilt', 'hover', 'mouse', 'perspective', 'animation'],
             },
             {
@@ -221,13 +224,11 @@ export const menu: Menu = [
             {
                 routerLink: '/directive/drag-scroll',
                 label: 'Drag Scroll',
-                status: 'new',
                 keys: ['drag scroll', 'pan', 'grab', 'scroll', 'drag to scroll', 'panning', 'grab cursor'],
             },
             {
                 routerLink: '/directive/limit-focus',
                 label: 'Limit-focus',
-                status: 'update',
                 keys: ['focus trap', 'focus control', 'focus limit'],
             },
             {
@@ -447,7 +448,6 @@ export const menu: Menu = [
             {
                 routerLink: '/style/chips',
                 label: 'Chips',
-                status: 'update',
                 keys: ['chip', 'tag', 'badge', 'filter', 'choice'],
             },
             {
@@ -468,13 +468,11 @@ export const menu: Menu = [
             {
                 routerLink: '/style/palette',
                 label: 'Palette',
-                status: 'update',
                 keys: ['colors', 'color palette', 'theme colors'],
             },
             {
                 routerLink: '/style/status',
                 label: 'Status',
-                status: 'update',
                 keys: ['status', 'dot', 'indicator', 'online', 'offline', 'state'],
             },
             {

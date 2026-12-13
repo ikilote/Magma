@@ -200,6 +200,10 @@
             </mg-input>
           }
           <mg-input class="s-4 s-6-m">
+            <mg-input-label>displaySize</mg-input-label>
+            <mg-input-checkbox formControlName="displaySize" mode="toggle" />
+          </mg-input>
+          <mg-input class="s-4 s-6-m">
             <mg-input-label>autosize</mg-input-label>
             <mg-input-checkbox formControlName="autosize" mode="toggle" />
           </mg-input>
@@ -413,6 +417,7 @@
               [monospace]="formGenerator.value.monospace"
               [maxlength]="formGenerator.value.maxLength ?? null"
               [displayLimit]="formGenerator.value.displayLimit ?? null"
+              [displaySize]="formGenerator.value.displaySize ?? null"
               [height]="formGenerator.value.height"
               [maxHeight]="formGenerator.value.maxHeight"
               [minHeight]="formGenerator.value.minHeight"

@@ -1,17 +1,9 @@
-<span class="number" [style.--value]="value()">
-  <span class="digit" style="--place: 100000000000"></span>
-  <span class="digit" style="--place: 10000000000"></span>
-  <span class="digit" style="--place: 1000000000"></span>
-  <span class="separator" aria-hidden="true" style="--place: 1000000000">{{ separator() }}</span>
-  <span class="digit" style="--place: 100000000"></span>
-  <span class="digit" style="--place: 10000000"></span>
-  <span class="digit" style="--place: 1000000"></span>
-  <span class="separator" aria-hidden="true" style="--place: 1000000">{{ separator() }}</span>
-  <span class="digit" style="--place: 100000"></span>
-  <span class="digit" style="--place: 10000"></span>
-  <span class="digit" style="--place: 1000"></span>
-  <span class="separator" aria-hidden="true" style="--place: 1000">{{ separator() }}</span>
-  <span class="digit" style="--place: 100"></span>
-  <span class="digit" style="--place: 10"></span>
-  <span class="digit" style="--place: 1"></span>
+<span class="number" [attr.aria-label]="value().toString()">
+  @for (item of places; track item.place) {
+    <span class="digit" [style.--offset]="digitOffset(item.place)" [class.hidden]="isHidden(item.threshold)"></span>
+
+    @if (separator() && item.separatorAfter) {
+      <span class="separator" aria-hidden="true" [class.hidden]="isHidden(item.separatorAfter)">{{ separator() }}</span>
+    }
+  }
 </span>

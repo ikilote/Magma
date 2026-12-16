@@ -1,6 +1,6 @@
 # Changelog of @ikilote/magma
 
-## 3.0.0 (soon)
+## 3.0.0 (2026-11-04)
 
 ### 🫢 Breaking
 
